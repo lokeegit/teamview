@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'" />
+  <title>RemoteDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="../res/icon.png" alt="" width="28" height="28" />
+    <span class="brand">RemoteDesk</span>
+    <span id="status" class="pill">…</span>
+  </header>
+
+  <main>
+    <!-- This PC -->
+    <section class="card" id="host">
+      <div class="card-head">
+        <h2>This PC</h2>
+        <label class="switch" title="Allow remote control of this PC">
+          <input type="checkbox" id="share" /><span></span>
+        </label>
+      </div>
+
+      <div id="pw-needed" class="notice hidden">
+        <b>Set an access password</b> to allow remote control. You'll type it on your phone or laptop.
+      </div>
+
+      <div class="id-row">
+        <div>
+          <div class="label">Device ID</div>
+          <div id="device-id" class="big">--- --- ---</div>
+        </div>
+        <button class="ghost" id="copy-id">Copy</button>
+      </div>
+
+      <div class="link-row">
+        <div class="grow">
+          <div class="label">Link (open on your phone or laptop)</div>
+          <div id="link" class="mono muted">Starting…</div>
+          <div class="btns">
+            <button id="copy-link" disabled>Copy link</button>
+            <button class="ghost" id="pw-btn">Change password</button>
+          </div>
+        </div>
+        <img id="qr" class="qr hidden" alt="QR code for the link" />
+      </div>
+
+      <form id="pw-form" class="hidden">
+        <input type="password" id="pw1" placeholder="New password (min 10 characters)" autocomplete="new-password" />
+        <input type="password" id="pw2" placeholder="Repeat password" autocomplete="new-password" />
+        <div class="btns">
+          <button type="submit">Save password</button>
+          <button type="button" class="ghost" id="pw-cancel">Cancel</button>
+        </div>
+        <p id="pw-msg" class="msg"></p>
+      </form>
+
+      <div id="lock-row" class="lock-row">
+        <div class="grow">
+          <div class="label">Lock screen &amp; after reboot</div>
+          <div id="lock-text">Not enabled: you can't control this PC while it's locked.</div>
+        </div>
+        <button id="lock-btn">Enable</button>
+      </div>
+
+      <p id="mode-note" class="note"></p>
+      <p id="error" class="error hidden"></p>
+
+      <details>
+        <summary>Activity</summary>
+        <pre id="log"></pre>
+      </details>
+
+      <label class="check"><input type="checkbox" id="autostart" /> Start with Windows (in the tray)</label>
+    </section>
+
+    <!-- Control a PC -->
+    <section class="card" id="client">
+      <h2>Control a PC</h2>
+      <form id="connect">
+        <label>Device ID
+          <input id="c-id" inputmode="numeric" placeholder="123 456 789" autocomplete="off" />
+        </label>
+        <label>Link of that PC
+          <input id="c-link" placeholder="https://….trycloudflare.com" autocomplete="off" spellcheck="false" />
+        </label>
+        <button type="submit" class="primary">Connect</button>
+        <p id="c-msg" class="msg"></p>
+      </form>
+      <p class="note">You'll be asked for the password in the new window. F11 = fullscreen.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

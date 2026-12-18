@@ -1,0 +1,35 @@
+{
+  "name": "remotedesk-desktop",
+  "productName": "RemoteDesk",
+  "version": "0.3.0",
+  "description": "RemoteDesk desktop app: share this PC and control other PCs",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "start": "npm run bundle && electron .",
+    "dist": "npm run bundle && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "ws": "^8.18.0"
+  },
+  "build": {
+    "appId": "com.remotedesk.desktop",
+    "productName": "RemoteDesk",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "ui/**", "res/**", "package.json"],
+    "extraResources": [
+      { "from": "../agent/target/release/remotedesk-agent.exe", "to": "remotedesk-agent.exe" },
+      { "from": "build/server.mjs", "to": "server.mjs" },
+      { "from": "../web/dist", "to": "web" }
+    ],
+    "win": { "target": "nsis", "icon": "res/icon.ico" },
+    "nsis": { "oneClick": true, "perMachine": false, "runAfterFinish": true, "createDesktopShortcut": true }
+  }
+}

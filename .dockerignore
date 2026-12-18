@@ -1,0 +1,6 @@
+**/node_modules
+**/dist
+agent/target
+server/data
+docs
+.git

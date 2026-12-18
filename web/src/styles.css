@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1424;
+  --card: #16203a;
+  --line: #2a3658;
+  --text: #e8ecf5;
+  --muted: #8f9bb8;
+  --accent: #2f6fde;
+  --danger: #d9534f;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+button { font: inherit; cursor: pointer; }
+
+.login { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+.card { width: min(380px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.card h1 { margin: 0 0 4px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+.card label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.card input { font-size: 18px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); letter-spacing: .04em; }
+.card input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.card button[type=submit] { padding: 12px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; }
+.card button:disabled { opacity: .6; cursor: default; }
+.card .link { background: none; border: 0; color: var(--muted); }
+.error { margin: 0; color: #ff8a80; font-size: 14px; }
+
+.viewer { position: fixed; inset: 0; background: #000; overflow: hidden; }
+.screen { width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default; }
+.kb-proxy { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; }
+.toolbar { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; align-items: center;
+  gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 100%;
+  padding: 6px 10px; background: rgba(20, 30, 55, .92); border: 1px solid var(--line); border-top: 0;
+  border-radius: 0 0 12px 12px; font-size: 13px; backdrop-filter: blur(6px);
+  padding-top: max(6px, env(safe-area-inset-top)); }
+.tb-id { font-weight: 600; letter-spacing: .04em; }
+.tb-stats { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 9em; }
+.tb-buttons { display: flex; gap: 4px; flex-wrap: wrap; }
+.toolbar button, .tb-show { background: #24304f; color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+.toolbar button:hover { background: #2d3b61; }
+.toolbar .danger { background: var(--danger); border-color: var(--danger); }
+.tb-show { position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-top: 0; border-radius: 0 0 8px 8px; opacity: .7; }
+.card .hint { opacity: .6; }

@@ -1,0 +1,56 @@
+[package]
+name = "remotedesk-agent"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+bytes = "1"
+env_logger = "0.11"
+futures-util = "0.3"
+getrandom = "0.3"
+log = "0.4"
+openh264 = "0.9"
+hmac = "0.13"
+pbkdf2 = "0.13"
+sha1 = "0.11"
+sha2 = "0.11"
+qrcode = { version = "0.15", default-features = false }
+windows-service = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
+webrtc = "0.21.3"
+rtc = "0.21.3"
+async-trait = "0.1"
+
+[dependencies.windows]
+version = "0.101"
+features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Direct3D",
+  "Win32_Graphics_Direct3D11",
+  "Win32_Graphics_Dxgi",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_HiDpi",
+  "Win32_System_StationsAndDesktops",
+  "Win32_System_SystemServices",
+  "Win32_Security",
+  "Win32_System_Threading",
+  "Win32_System_RemoteDesktop",
+  "Win32_System_Environment",
+  "Win32_System_JobObjects",
+  "Win32_System_LibraryLoader",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+
+[profile.dev.package."*"]
+opt-level = 3
